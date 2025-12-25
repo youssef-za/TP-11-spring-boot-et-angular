@@ -1,0 +1,30 @@
+<div>
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2>Categories</h2>
+    <button class="btn btn-primary" (click)="addNew()">Add New Category</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let category of categories">
+        <td>{{ category.name }}</td>
+        <td>{{ category.description || '-' }}</td>
+        <td>
+          <button class="btn btn-secondary" (click)="edit(category.id)" style="margin-right: 10px;">Modifier</button>
+          <button class="btn btn-danger" (click)="delete(category.id)">Supprimer</button>
+        </td>
+      </tr>
+      <tr *ngIf="categories.length === 0">
+        <td colspan="3" style="text-align: center; padding: 20px;">No categories found</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+

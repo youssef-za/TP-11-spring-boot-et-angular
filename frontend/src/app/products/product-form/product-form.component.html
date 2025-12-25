@@ -1,0 +1,70 @@
+<div>
+  <h2>{{ isEditMode ? 'Edit Product' : 'Add New Product' }}</h2>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="name">Name *</label>
+      <input 
+        type="text" 
+        id="name" 
+        formControlName="name"
+        [class.ng-invalid]="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+      <div class="error-message" *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+        Name is required
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="price">Price *</label>
+      <input 
+        type="number" 
+        id="price" 
+        formControlName="price"
+        step="0.01"
+        min="0"
+        [class.ng-invalid]="productForm.get('price')?.invalid && productForm.get('price')?.touched">
+      <div class="error-message" *ngIf="productForm.get('price')?.invalid && productForm.get('price')?.touched">
+        Price is required and must be >= 0
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="stock">Stock *</label>
+      <input 
+        type="number" 
+        id="stock" 
+        formControlName="stock"
+        min="0"
+        [class.ng-invalid]="productForm.get('stock')?.invalid && productForm.get('stock')?.touched">
+      <div class="error-message" *ngIf="productForm.get('stock')?.invalid && productForm.get('stock')?.touched">
+        Stock is required and must be >= 0
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="categoryId">Category *</label>
+      <select 
+        id="categoryId" 
+        formControlName="categoryId"
+        [class.ng-invalid]="productForm.get('categoryId')?.invalid && productForm.get('categoryId')?.touched">
+        <option value="">Select a category</option>
+        <option *ngFor="let category of categories" [value]="category.id">
+          {{ category.name }}
+        </option>
+      </select>
+      <div class="error-message" *ngIf="productForm.get('categoryId')?.invalid && productForm.get('categoryId')?.touched">
+        Category is required
+      </div>
+    </div>
+
+    <div style="margin-top: 20px;">
+      <button type="submit" class="btn btn-success" [disabled]="productForm.invalid">
+        {{ isEditMode ? 'Update' : 'Create' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()" style="margin-left: 10px;">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>
+

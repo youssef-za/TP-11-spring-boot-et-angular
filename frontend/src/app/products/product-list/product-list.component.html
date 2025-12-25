@@ -1,0 +1,34 @@
+<div>
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2>Products</h2>
+    <button class="btn btn-primary" (click)="addNew()">Add New Product</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Category</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of products">
+        <td>{{ product.name }}</td>
+        <td>{{ formatPrice(product.price) }}</td>
+        <td>{{ product.stock }}</td>
+        <td>{{ getCategoryName(product.categoryId) }}</td>
+        <td>
+          <button class="btn btn-secondary" (click)="edit(product.id)" style="margin-right: 10px;">Modifier</button>
+          <button class="btn btn-danger" (click)="delete(product.id)">Supprimer</button>
+        </td>
+      </tr>
+      <tr *ngIf="products.length === 0">
+        <td colspan="5" style="text-align: center; padding: 20px;">No products found</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
